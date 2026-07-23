@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Church Chatbot — Test Page</title>
+<style>
+  body {
+    font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: #f4f1ea;
+    margin: 0;
+    padding: 40px 16px;
+  }
+  h1 {
+    text-align: center;
+    color: #3b2f2f;
+    font-size: 22px;
+  }
+  #chat-widget {
+    max-width: 420px;
+    margin: 24px auto;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    background: white;
+  }
+  #chat-header {
+    background: #6b4226;
+    color: white;
+    padding: 14px 16px;
+    font-weight: 600;
+  }
+  #chat-messages {
+    height: 380px;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .msg {
+    padding: 10px 12px;
+    border-radius: 10px;
+    max-width: 80%;
+    line-height: 1.4;
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+  .msg.user {
+    background: #6b4226;
+    color: white;
+    align-self: flex-end;
+  }
+  .msg.bot {
+    background: #f0ebe1;
+    color: #333;
+    align-self: flex-start;
+  }
+  #chat-input-row {
+    display: flex;
+    border-top: 1px solid #eee;
+  }
+  #chat-input {
+    flex: 1;
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    outline: none;
+  }
+  #chat-send {
+    background: #6b4226;
+    color: white;
+    border: none;
+    padding: 0 18px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  #chat-send:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+</style>
+</head>
+<body>
+
+<h1>Test Page — Church Chatbot</h1>
+
+<div id="chat-widget">
+  <div id="chat-header">💬 Ask about our church</div>
+  <div id="chat-messages"></div>
+  <div id="chat-input-row">
+    <input id="chat-input" type="text" placeholder="Type a question..." />
+    <button id="chat-send">Send</button>
+  </div>
+</div>
+
+<script>
+  // IMPORTANT: change this to your real backend URL once deployed on Render,
+  // e.g. "https://church-chatbot.onrender.com/chat"
+  const BACKEND_URL = "http://localhost:8000/chat";
+
+  const messagesEl = document.getElementById("chat-messages");
+  const inputEl = document.getElementById("chat-input");
+  const sendBtn = document.getElementById("chat-send");
+
+  function addMessage(text, sender) {
+    const div = document.createElement("div");
+    div.className = "msg " + sender;
+    div.textContent = text;
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  async function sendMessage() {
+    const text = inputEl.value.trim();
+    if (!text) return;
+
+    addMessage(text, "user");
+    inputEl.value = "";
+    sendBtn.disabled = true;
+    addMessage("...", "bot");
+
+    try {
+      const res = await fetch(BACKEND_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text }),
+      });
+
+      const data = await res.json();
+      messagesEl.removeChild(messagesEl.lastChild); // remove "..."
+
+      if (!res.ok) {
+        addMessage("Sorry, something went wrong. Please try again shortly.", "bot");
+      } else {
+        addMessage(data.reply, "bot");
+      }
+    } catch (err) {
+      messagesEl.removeChild(messagesEl.lastChild);
+      addMessage("Could not reach the chatbot server. Is it running?", "bot");
+    }
+
+    sendBtn.disabled = false;
+  }
+
+  sendBtn.addEventListener("click", sendMessage);
+  inputEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") sendMessage();
+  });
+
+  addMessage("Hello! Ask me about our liturgy times, confession hours, church history, or news.", "bot");
+</script>
+
+</body>
+</html>
