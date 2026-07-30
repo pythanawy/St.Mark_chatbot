@@ -1,60 +1,77 @@
-# Church AI Chatbot — Skeleton
+# St. Mark Church — AI Chatbot
 
-A minimal, free-to-run chatbot backend that answers questions using
-`knowledge_base.md`. Built for Session 1 as the pre-built skeleton to demo —
-the club will edit `knowledge_base.md`, not this code.
+A free-to-run chatbot that answers questions about the church using
+`knowledge_base.md`. Built by the church programming club.
+
+**The only file most people need to touch is `knowledge_base.md`.**
+Open it on GitHub, click the pencil icon, edit, click "Commit changes."
+The live bot updates within a minute or two.
 
 ## What's in here
 
-- `app.py` — the FastAPI backend (the "brain plumbing")
-- `knowledge_base.md` — placeholder church facts (**the club edits this weekly**)
-- `widget/index.html` — a simple test chat page for the website widget
-- `requirements.txt` — Python dependencies
-- `.env.example` — template for the environment variables you'll set on Render
+| File | What it is | Who edits it |
+|---|---|---|
+| `knowledge_base.md` | The church's facts, in plain Arabic prose | **The club, weekly** |
+| `prompt.py` | The five rules the bot must follow | The club, in Session 2 |
+| `ask.py` | The bot in your terminal (Session 2) | — |
+| `app.py` | The web backend — same brain, wrapped in a server | Rarely |
+| `widget/index.html` | The chat box that goes on the website | Session 4 |
+| `learn.py` `llm_test.py` `utf8_demo.py` | Session 2 teaching scripts | — |
 
-## Running it locally (to test before deploying)
+`ask.py` and `app.py` both import from `prompt.py`, so the rules you edit in
+class are the same rules answering questions on the church website.
+
+> ⚠️ If you comment out a rule during a lab, **put it back before you push.**
+
+## Setup
 
 ```bash
 pip install -r requirements.txt
+cp .env.example .env        # then paste your key into .env
+```
+
+Get a free Groq key at https://console.groq.com — free tier, no credit card.
+
+**`.env` must never be committed.** It's in `.gitignore`. Prove it after any
+change by running `git status` — if `.env` appears in the list, stop and ask.
+
+## Running it
+
+Terminal bot:
+
+```bash
+python ask.py
+```
+
+Web backend:
+
+```bash
 uvicorn app:app --reload
 ```
 
-Then open `widget/index.html` directly in a browser (it points at
-`http://localhost:8000/chat` by default) and try asking it something.
+Then open `widget/index.html` in a browser. Visit http://localhost:8000/ to see
+a health check — it reports whether your API key was found and how many
+characters it read from the knowledge base.
 
-Without a `GROQ_API_KEY` set, it returns a clearly-labeled placeholder answer
-so you can demo the full flow (type a question → see a reply come back) before
-connecting the real AI.
-
-## Getting a free Groq API key
-
-1. Go to https://console.groq.com and sign up (free, no credit card needed for
-   the free tier).
-2. Create an API key.
-3. Set it as the `GROQ_API_KEY` environment variable (locally in a `.env` file
-   you don't commit, or on Render — see below).
+Without a `GROQ_API_KEY`, the backend returns a clearly-labelled placeholder
+answer, so you can demo the full flow before connecting the real model.
 
 ## Deploying on Render (free tier)
 
-1. Push this folder to the church's GitHub repository.
-2. On https://render.com, create a **new Web Service**, connect it to that repo.
-3. Set:
-   - **Build command:** `pip install -r requirements.txt`
-   - **Start command:** `uvicorn app:app --host 0.0.0.0 --port $PORT`
-4. Under **Environment**, add the variables from `.env.example`:
-   - `GROQ_API_KEY`
-   - `CHURCH_NAME`
-   - `CHURCH_CONTACT`
+1. On https://render.com create a **new Web Service** connected to this repo.
+2. **Build command:** `pip install -r requirements.txt`
+3. **Start command:** `uvicorn app:app --host 0.0.0.0 --port $PORT`
+4. Under **Environment**, add `GROQ_API_KEY`, `CHURCH_NAME`, `CHURCH_CONTACT`.
+   Do not upload a `.env` file.
 5. Deploy. Render gives you a URL like `https://church-chatbot.onrender.com`.
-6. Update `BACKEND_URL` in `widget/index.html` (or the copy embedded on the
-   real website) to point at that URL + `/chat`.
+6. Set `BACKEND_URL` in `widget/index.html` to that URL + `/chat`.
 
-Render's free tier spins the service down after ~15 minutes of no traffic, so
-the very first message after a quiet period may take ~20–30 seconds to reply
-while it wakes back up. That's expected and fine for a church-scale project.
+Render's free tier sleeps after ~15 minutes of no traffic, so the first message
+after a quiet period takes ~20–30 seconds while it wakes up. That's expected.
 
-## The only file the club needs to touch: `knowledge_base.md`
+## Before going live
 
-On GitHub: open the file → click the pencil (edit) icon → make changes →
-scroll down → "Commit changes." Render automatically redeploys, and the bot
-reflects the update within a minute or two.
+- [ ] Replace every placeholder in `knowledge_base.md` with verified facts
+- [ ] Change `allow_origins=["*"]` in `app.py` to the church's real domain
+- [ ] Move this repo to a church-owned GitHub organisation
+- [ ] Name an owner for the news section, and write it in `HANDOFF.md`

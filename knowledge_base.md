@@ -1,55 +1,55 @@
-# [Church Name] — Knowledge Base
+# ملف المعرفة — كنيسة الشهيد مار مرقس
 
-This file is what the chatbot reads to answer questions. Anyone on the club can
-edit this file directly on GitHub (click the pencil icon, edit, then "Commit
-changes") — no coding needed. The bot picks up changes automatically within a
-minute or two of redeploying.
-
-Keep answers short, clear, and in plain Q&A form. You can write in Arabic,
-English, or both.
+> ⚠️ **محتوى مؤقت للتجربة فقط.** كل الأرقام والأسماء والمواعيد هنا **غير حقيقية**.
+> ده الملف اللي هنستبدله بمحتوى الكنيسة الحقيقي في الجلسة الثالثة.
+> اكتب فقرات عادية — مش سؤال وجواب — واكتب التواريخ كاملة، ومتقولش "الأسبوع القادم" أبداً.
 
 ---
 
-### Liturgy Schedule
+## القداسات
 
-Q: What time is the Sunday Divine Liturgy?
-A: (placeholder) The Divine Liturgy is every Sunday at 7:00 AM and 9:30 AM at [church name/address].
+القداس الإلهي يوم الأحد بيتقام مرتين: القداس الأول الساعة ٧:٠٠ صباحاً، والقداس الثاني الساعة ٩:٣٠ صباحاً. القداس الثاني بيكون فيه خدمة للأطفال في القاعة الجانبية.
 
-Q: Are there liturgies on other days of the week?
-A: (placeholder) Yes, there is a liturgy every [day] at [time]. Please confirm with the church office for any changes.
+في أيام الأسبوع، فيه قداس يوم الأربعاء الساعة ٧:٠٠ صباحاً، وقداس يوم الجمعة الساعة ٨:٠٠ صباحاً. مافيش قداس يوم الاثنين ولا يوم الثلاثاء.
 
----
+في الصوم الكبير بيزيد عدد القداسات: بيبقى فيه قداس كل يوم ما عدا الاثنين، وبتتقام صلاة الجمعة الكبيرة الساعة ٦:٠٠ مساءً كل جمعة. في شهر كيهك بتتقام تسبحة كيهك كل يوم سبت من الساعة ٩:٠٠ مساءً لحد الفجر.
 
-### Father's Office Hours / Confession
+## الاعتراف ومواعيد الآباء
 
-Q: When can I go for confession?
-A: (placeholder) Father [Name] is available for confession every [day] from [time] to [time], or by appointment.
+أبونا بيشوي متاح للاعتراف يوم الأربعاء من الساعة ٦:٠٠ مساءً لحد الساعة ٩:٠٠ مساءً، ويوم الأحد بعد القداس الثاني مباشرة.
 
-Q: Do I need an appointment to see the Father?
-A: (placeholder) Walk-ins are welcome during office hours, but appointments are recommended for longer discussions. Call [phone number] to book.
+أبونا مرقس متاح يوم السبت من الساعة ٥:٠٠ مساءً لحد الساعة ٨:٠٠ مساءً.
 
----
+الاعتراف بيكون بالدور ومن غير حجز مسبق. لو محتاج ميعاد خاص أو زيارة منزلية، اتصل بمكتب الكنيسة وسيب اسمك ورقم تليفونك والمكتب هيرد عليك.
 
-### Church History
+## تاريخ الكنيسة
 
-Q: When was [Church Name] founded?
-A: (placeholder) [Church Name] was founded in [year] by [founder/bishop]. Add a short paragraph here about its history.
+الكنيسة اتأسست سنة ١٩٥٨ على أرض اتبرع بيها أهل المنطقة. المبنى الحالي اتبنى سنة ١٩٧٦ بعد ما عدد المخدومين زاد، والمذبح الجانبي على اسم الشهيد مار جرجس اتضاف سنة ١٩٩٢.
 
-Q: Who are the notable fathers associated with this church?
-A: (placeholder) [List key past fathers/priests and a sentence about each.]
+أول كاهن خدم في الكنيسة كان القمص أنطونيوس، وخدم من سنة ١٩٥٨ لحد سنة ١٩٨٤. بعده خدم القمص يوأنس لمدة عشرين سنة، وهو اللي بدأ خدمة مدارس الأحد ومكتبة الكنيسة.
 
----
+المكتبة فيها أكتر من ثلاثة آلاف كتاب، ومفتوحة للأعضاء يوم الأحد ويوم الجمعة بعد القداس.
 
-### Current News & Announcements
+## الخدمات والأنشطة
 
-(Update this section weekly — owner: ______)
+مدارس الأحد بتبدأ الساعة ١١:٠٠ صباحاً كل يوم أحد، ومقسّمة لأربع مراحل حسب السن.
 
-Q: What events are happening this month?
-A: (placeholder) [Add current announcements here — e.g., youth meeting schedule, feast day celebrations, retreats.]
+اجتماع الشباب كل يوم جمعة الساعة ٧:٠٠ مساءً في القاعة الكبيرة.
 
----
+فريق الكورال بيتمرن كل يوم خميس الساعة ٦:٣٠ مساءً، ومفتوح لأي حد فوق ١٢ سنة.
 
-### Contact / Fallback
+فريق الكشافة بيجتمع كل يوم سبت الساعة ٤:٠٠ مساءً في فناء الكنيسة.
 
-Q: What if the bot doesn't know the answer to my question?
-A: Please contact the church office at [phone/email], or speak with Father [name] directly.
+## التواصل والعنوان
+
+عنوان الكنيسة: ١٢ شارع الكنيسة، العباسية، القاهرة.
+
+مكتب الكنيسة مفتوح من السبت للخميس، من الساعة ١٠:٠٠ صباحاً لحد الساعة ٤:٠٠ مساءً. رقم التليفون: ٠٢-١٢٣٤-٥٦٧٨.
+
+أقرب محطة مترو هي محطة العباسية، وحوالي عشر دقايق مشي من المحطة.
+
+## أخبار وإعلانات
+
+فيه حملة تبرعات جارية لتجديد سقف القاعة الكبيرة. أي حد عايز يساهم يكلم المكتب.
+
+رحلة الشباب السنوية هتكون في شهر أغسطس. التفاصيل والتسجيل من خلال خدام اجتماع الشباب.
