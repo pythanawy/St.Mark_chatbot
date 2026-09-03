@@ -53,7 +53,7 @@ app = FastAPI(title="Church AI Chatbot")
 # replace ["*"] with the church website's real domain.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["https://pythanawy.github.io"],,
     allow_methods=["POST", "GET"],
     allow_headers=["*"],
 )
